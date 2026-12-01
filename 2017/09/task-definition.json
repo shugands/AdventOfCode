@@ -1,0 +1,47 @@
+[
+  {
+    "name": "mrwilliams_web",
+    "image": "WEB_IMAGE",
+	"memory": 768,
+    "portMappings": [
+		{
+		  "hostPort": 80,
+		  "containerPort": 80,
+		  "protocol": "tcp"
+		}
+    ],
+	"volumesFrom": [
+		{
+			"sourceContainer": "mrwilliams_app"
+		}
+	],
+    "essential": true,
+	"workingDirectory": "/var/www"
+  },
+  {
+    "name": "mrwilliams_app",
+    "image": "APP_IMAGE",
+	"memory": 2048,
+    "essential": true,
+	"mountPoints": [
+		{
+			"sourceVolume": "www",
+			"containerPath": "/var/www"
+		}
+	],
+    "linuxParameters": {
+      "capabilities": {
+        "add": [
+          "NET_ADMIN"
+        ]
+      },
+      "devices": [
+        {        
+          "hostPath": "/dev/net/tun",
+          "containerPath": "/dev/net/tun"
+        }
+      ]
+    },
+	"workingDirectory": "/var/www"
+  }
+]
